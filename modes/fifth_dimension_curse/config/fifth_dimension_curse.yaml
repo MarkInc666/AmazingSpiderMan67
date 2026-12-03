@@ -122,16 +122,10 @@ light_player:
     l_gi_ramp: FFFFFF
     l_gi_top_1: FFFFFF
     l_gi_top_2: FFFFFF
-    l_pop_1_1: FFFFFF
-    l_pop_1_11: FFFFFF
-    l_pop_1_12: FFFFFF
   fifth_dimension_curse_zone_upper_left_dim:
     l_gi_ramp: 303030
     l_gi_top_1: 303030
     l_gi_top_2: 303030
-    l_pop_1_1: 303030
-    l_pop_1_11: 303030
-    l_pop_1_12: 303030
   fifth_dimension_curse_zone_upper_right_bright:
     l_gi_a: FFFFFF
     l_gi_ab: FFFFFF
@@ -140,10 +134,6 @@ light_player:
     l_gi_top_3: FFFFFF
     l_gi_top_4: FFFFFF
     l_gi_upflip: FFFFFF
-    l_pop_2_1: FFFFFF
-    l_pop_2_11: FFFFFF
-    l_pop_2_12: FFFFFF
-    l_pop_2_13: FFFFFF
   fifth_dimension_curse_zone_upper_right_dim:
     l_gi_a: 303030
     l_gi_ab: 303030
@@ -152,66 +142,30 @@ light_player:
     l_gi_top_3: 303030
     l_gi_top_4: 303030
     l_gi_upflip: 303030
-    l_pop_2_1: 303030
-    l_pop_2_11: 303030
-    l_pop_2_12: 303030
-    l_pop_2_13: 303030
   fifth_dimension_curse_zone_middle_left_bright:
     l_gi_3bank: FFFFFF
     l_gi_left_lower: FFFFFF
     l_gi_left_upper: FFFFFF
     l_gi_left_upper_flipper: FFFFFF
     l_gi_spinner: FFFFFF
-    l_pop_1_10: FFFFFF
-    l_pop_1_2: FFFFFF
-    l_pop_1_3: FFFFFF
-    l_pop_1_4: FFFFFF
-    l_pop_1_5: FFFFFF
-    l_pop_1_6: FFFFFF
-    l_pop_1_7: FFFFFF
-    l_pop_1_8: FFFFFF
-    l_pop_1_9: FFFFFF
+    pop_left_leds: FFFFFF
   fifth_dimension_curse_zone_middle_left_dim:
     l_gi_3bank: 303030
     l_gi_left_lower: 303030
     l_gi_left_upper: 303030
     l_gi_left_upper_flipper: 303030
     l_gi_spinner: 303030
-    l_pop_1_10: 303030
-    l_pop_1_2: 303030
-    l_pop_1_3: 303030
-    l_pop_1_4: 303030
-    l_pop_1_5: 303030
-    l_pop_1_6: 303030
-    l_pop_1_7: 303030
-    l_pop_1_8: 303030
-    l_pop_1_9: 303030
+    pop_left_leds: 303030
   fifth_dimension_curse_zone_middle_right_bright:
     l_gi_5bank_lower: FFFFFF
     l_gi_5bank_upper: FFFFFF
     l_gi_right_lower_triangle: FFFFFF
-    l_pop_2_10: FFFFFF
-    l_pop_2_2: FFFFFF
-    l_pop_2_3: FFFFFF
-    l_pop_2_4: FFFFFF
-    l_pop_2_5: FFFFFF
-    l_pop_2_6: FFFFFF
-    l_pop_2_7: FFFFFF
-    l_pop_2_8: FFFFFF
-    l_pop_2_9: FFFFFF
+    pop_right_leds: FFFFFF
   fifth_dimension_curse_zone_middle_right_dim:
     l_gi_5bank_lower: 303030
     l_gi_5bank_upper: 303030
     l_gi_right_lower_triangle: 303030
-    l_pop_2_10: 303030
-    l_pop_2_2: 303030
-    l_pop_2_3: 303030
-    l_pop_2_4: 303030
-    l_pop_2_5: 303030
-    l_pop_2_6: 303030
-    l_pop_2_7: 303030
-    l_pop_2_8: 303030
-    l_pop_2_9: 303030
+    pop_right_leds: 303030
   fifth_dimension_curse_zone_lower_left_bright:
     l_gi_left_sling_lower: FFFFFF
     l_gi_left_sling_upper: FFFFFF
@@ -533,17 +487,11 @@ shows:
         l_gi_ramp: FFFFFF
         l_gi_top_1: FFFFFF
         l_gi_top_2: FFFFFF
-        l_pop_1_1: FFFFFF
-        l_pop_1_11: FFFFFF
-        l_pop_1_12: FFFFFF
     - duration: 250ms
       lights:
         l_gi_ramp: 303030
         l_gi_top_1: 303030
         l_gi_top_2: 303030
-        l_pop_1_1: 303030
-        l_pop_1_11: 303030
-        l_pop_1_12: 303030
   fifth_dimension_curse_upper_right_flicker:
     - duration: 250ms
       lights:
@@ -554,10 +502,6 @@ shows:
         l_gi_top_3: FFFFFF
         l_gi_top_4: FFFFFF
         l_gi_upflip: FFFFFF
-        l_pop_2_1: FFFFFF
-        l_pop_2_11: FFFFFF
-        l_pop_2_12: FFFFFF
-        l_pop_2_13: FFFFFF
     - duration: 250ms
       lights:
         l_gi_a: 303030
@@ -567,10 +511,6 @@ shows:
         l_gi_top_3: 303030
         l_gi_top_4: 303030
         l_gi_upflip: 303030
-        l_pop_2_1: 303030
-        l_pop_2_11: 303030
-        l_pop_2_12: 303030
-        l_pop_2_13: 303030
   fifth_dimension_curse_middle_left_flicker:
     - duration: 250ms
       lights:
@@ -579,15 +519,7 @@ shows:
         l_gi_left_upper: FFFFFF
         l_gi_left_upper_flipper: FFFFFF
         l_gi_spinner: FFFFFF
-        l_pop_1_10: FFFFFF
-        l_pop_1_2: FFFFFF
-        l_pop_1_3: FFFFFF
-        l_pop_1_4: FFFFFF
-        l_pop_1_5: FFFFFF
-        l_pop_1_6: FFFFFF
-        l_pop_1_7: FFFFFF
-        l_pop_1_8: FFFFFF
-        l_pop_1_9: FFFFFF
+        pop_left_leds: FFFFFF
     - duration: 250ms
       lights:
         l_gi_3bank: 303030
@@ -595,44 +527,20 @@ shows:
         l_gi_left_upper: 303030
         l_gi_left_upper_flipper: 303030
         l_gi_spinner: 303030
-        l_pop_1_10: 303030
-        l_pop_1_2: 303030
-        l_pop_1_3: 303030
-        l_pop_1_4: 303030
-        l_pop_1_5: 303030
-        l_pop_1_6: 303030
-        l_pop_1_7: 303030
-        l_pop_1_8: 303030
-        l_pop_1_9: 303030
+        pop_left_leds: 303030
   fifth_dimension_curse_middle_right_flicker:
     - duration: 250ms
       lights:
         l_gi_5bank_lower: FFFFFF
         l_gi_5bank_upper: FFFFFF
         l_gi_right_lower_triangle: FFFFFF
-        l_pop_2_10: FFFFFF
-        l_pop_2_2: FFFFFF
-        l_pop_2_3: FFFFFF
-        l_pop_2_4: FFFFFF
-        l_pop_2_5: FFFFFF
-        l_pop_2_6: FFFFFF
-        l_pop_2_7: FFFFFF
-        l_pop_2_8: FFFFFF
-        l_pop_2_9: FFFFFF
+        pop_right_leds: FFFFFF
     - duration: 250ms
       lights:
         l_gi_5bank_lower: 303030
         l_gi_5bank_upper: 303030
         l_gi_right_lower_triangle: 303030
-        l_pop_2_10: 303030
-        l_pop_2_2: 303030
-        l_pop_2_3: 303030
-        l_pop_2_4: 303030
-        l_pop_2_5: 303030
-        l_pop_2_6: 303030
-        l_pop_2_7: 303030
-        l_pop_2_8: 303030
-        l_pop_2_9: 303030
+        pop_right_leds: 303030
   fifth_dimension_curse_lower_left_flicker:
     - duration: 250ms
       lights:

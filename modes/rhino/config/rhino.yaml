@@ -346,31 +346,8 @@ shows:
         l_b_rollover: '000000'
         l_right_a: '000000'
         l_left_b: '000000'
-        l_pop_1_1: yellow
-        l_pop_1_2: off
-        l_pop_1_3: yellow
-        l_pop_1_4: off
-        l_pop_1_5: yellow
-        l_pop_1_6: off
-        l_pop_1_7: yellow
-        l_pop_1_8: off
-        l_pop_1_9: yellow
-        l_pop_1_10: off
-        l_pop_1_11: yellow
-        l_pop_1_12: off
-        l_pop_2_1: yellow
-        l_pop_2_2: off
-        l_pop_2_3: yellow
-        l_pop_2_4: off
-        l_pop_2_5: yellow
-        l_pop_2_6: off
-        l_pop_2_7: yellow
-        l_pop_2_8: off
-        l_pop_2_9: yellow
-        l_pop_2_10: off
-        l_pop_2_11: yellow
-        l_pop_2_12: off
-        l_pop_2_13: off
+        pop_left_leds: 808000
+        pop_right_leds: 808000
 
   rhino_rage_2:
     - duration: 800ms
@@ -688,25 +665,13 @@ shows:
     - duration: 150ms
       lights:
         l_left_b: white
-        l_pop_1_1: white
-        l_pop_1_2: white
-        l_pop_1_3: white
-        l_pop_1_4: white
-        l_pop_2_1: white
-        l_pop_2_2: white
-        l_pop_2_3: white
-        l_pop_2_4: white
+        pop_left_leds: white
+        pop_right_leds: white
     - duration: 150ms
       lights:
         l_left_b: red
-        l_pop_1_1: red
-        l_pop_1_2: red
-        l_pop_1_3: red
-        l_pop_1_4: red
-        l_pop_2_1: red
-        l_pop_2_2: red
-        l_pop_2_3: red
-        l_pop_2_4: red
+        pop_left_leds: red
+        pop_right_leds: red
 
   rhino_crash_show:
     - duration: 250ms

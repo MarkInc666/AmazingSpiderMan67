@@ -220,13 +220,13 @@ show_player:
       loops: 1
       priority: 900
       show_tokens:
-        lights: l_pop_1_6
+        lights: pop_left_leds
   s_pop_right_active:
     switch_feedback_single:
       loops: 1
       priority: 900
       show_tokens:
-        lights: l_pop_2_6
+        lights: pop_right_leds
   s_right_drops_rubber_active:
     switch_feedback_single:
       loops: 1
