@@ -17,12 +17,12 @@ class DrMagneto(CaseFileMixin, Mode):
     SUPER_VALUE = 1_000_000
     BIGGER_SUPER_VALUE = 1_500_000
 
-    OBJECTIVE_SECONDS = 12
-    MORE_TIME_OBJECTIVE_SECONDS = 15
+    OBJECTIVE_SECONDS = 20
+    MORE_TIME_OBJECTIVE_SECONDS = 25
     STAR_SECONDS = 6
-    SUPER_SECONDS = 24
+    SUPER_SECONDS = 30
     MORE_TIME_SUPER_SECONDS = 30
-    OBJECTIVE_FAST_AFTER_MS = 6_000
+    OBJECTIVE_FAST_AFTER_MS = 10_000
     SUPER_CHASE_FAST_AFTER_MS = 12_000
 
     POP_FOR_ROLLOVER = {"a": "left", "b": "right"}
@@ -87,7 +87,7 @@ class DrMagneto(CaseFileMixin, Mode):
         self.publish_active_case_file_helpers([
             ("more_jackpots", "NEW OBJECTIVES LIGHT STAR FOR 250K"),
             ("bigger_jackpots", "175K ROLLOVERS / 1.5M SUPER"),
-            ("more_time", "15 SECOND CIRCUITS / 30 SECOND SUPER"),
+            ("more_time", "25 SECOND CIRCUITS / 30 SECOND SUPER"),
             ("safety_net", '30 SECOND OPENING BALL SAVE'),
             ("shot_assist", "FIRST QUALIFIER LIGHTS A AND B"),
         ])
