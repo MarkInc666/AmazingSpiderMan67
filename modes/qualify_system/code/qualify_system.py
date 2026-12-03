@@ -19,6 +19,14 @@ class QualifySystem(Mode):
         self.qualify_logic_active = True
         self._intel_tie_cursor = 0
         self._add_handlers()
+        # This mode starts once per normal ball. Grant a minimum of one
+        # villain choice per saucer, without reducing earned carryover.
+        # Do not replenish on skill-shot misses or mid-ball villain resets.
+        player = self.machine.game.player
+        if not self._safe_int(player["final_wizard_completed"], 0):
+            for saucer in self.SAUCERS:
+                state_var = f"{saucer}_state"
+                player[state_var] = max(1, self._safe_int(player[state_var], 0))
         self._restore_state()
 
     def mode_stop(self, **kwargs):
