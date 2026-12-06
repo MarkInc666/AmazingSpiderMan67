@@ -340,35 +340,29 @@ show_player:
       action: stop
     extra_ball_collect_gi_show:
       loops: 6
-    extra_ball_award_show:
-      loops: 1
 
   mystery_extra_ball_direct_award{current_player.daily_bugle_vuk_hold_active != 1}:
     extra_ball_collect_gi_show:
       loops: 6
-    extra_ball_award_show:
-      loops: 1
 
   daily_bugle_extra_ball_presentation_start:
     extra_ball_lit_show:
       action: stop
     extra_ball_collect_gi_show:
       loops: 6
-    extra_ball_award_show:
-      loops: 1
 
   mystery_right_extra_ball_award:
     extra_ball_right_lit_show:
       action: stop
     extra_ball_collect_gi_show:
       loops: 4
-    extra_ball_right_award_show:
-      loops: 1
 
 # Shared SHOOT AGAIN presentation. ExtraBall Python tracks all active save
 # sources (default, Mystery, Case File, and multiball shoot-again windows) so
 # one save ending cannot turn the lamp off while another is still active.
   shared_shoot_again_flash:
+    shoot_again_solid_show:
+      action: stop
     shoot_again_fast_flash:
       action: stop
     shoot_again_flash:
@@ -376,16 +370,29 @@ show_player:
       priority: 130
 
   shared_shoot_again_fast:
+    shoot_again_solid_show:
+      action: stop
     shoot_again_flash:
       action: stop
     shoot_again_fast_flash:
       loops: -1
       priority: 140
 
+  shared_shoot_again_solid:
+    shoot_again_flash:
+      action: stop
+    shoot_again_fast_flash:
+      action: stop
+    shoot_again_solid_show:
+      loops: -1
+      priority: 120
+
   shared_shoot_again_off:
     shoot_again_flash:
       action: stop
     shoot_again_fast_flash:
+      action: stop
+    shoot_again_solid_show:
       action: stop
 
 
@@ -445,13 +452,6 @@ shows:
       lights:
         l_extraball: red
 
-  extra_ball_award_show:
-    # Persist only the SHOOT AGAIN insert for the rest of the ball. The GI
-    # celebration is handled separately by extra_ball_collect_gi_show.
-    - duration: -1
-      lights:
-        l_shoot_again: white
-        
   extra_ball_right_lit_show:
     - duration: 200ms
       lights:
@@ -460,8 +460,7 @@ shows:
       lights:
         l_right_extraball: red
 
-  extra_ball_right_award_show:
-    # Same persistent state for a right-side Extra Ball award.
+  shoot_again_solid_show:
     - duration: -1
       lights:
         l_shoot_again: white

@@ -183,7 +183,14 @@ class DrManta(CaseFileMixin, Mode):
         if self.mode_done or saucer not in self.SAUCER_EJECT_EVENTS:
             return
 
+        # A settling ball can briefly open and re-close its saucer switch.
+        # Never eject the ball Manta is holding during the attack/timeout:
+        # villain progression releases it only after the final summary.
+        if self.held_saucer == saucer:
+            return
+
         if self.phase != "lock_saucer" or self.held_saucer is not None:
+            # Other saucers still return balls normally.
             self._eject_saucer(saucer, 750)
             return
 

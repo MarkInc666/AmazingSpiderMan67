@@ -442,6 +442,8 @@ ball_saves:
     timer_start_events: villain_opening_ball_save_timer_start
     disable_events:
       - villain_opening_ball_save_disable
+      # Dr. Manta must drain the attack ball without a relaunch.
+      - dr_manta_attack_expired
       - ball_will_end
       - ball_ending
       - tilt
@@ -453,6 +455,8 @@ ball_saves:
     grace_period: 2s
     enable_events:
       - mystery_award_ball_save
+    disable_events:
+      - dr_manta_attack_expired
 
 
   default_ball_save:
@@ -462,6 +466,8 @@ ball_saves:
     balls_to_save: -1
     enable_events:
       - start_my_default_ball_save
+    disable_events:
+      - dr_manta_attack_expired
 #    timer_start_events:
 #      - playfield_active      
 
@@ -472,6 +478,8 @@ ball_saves:
     grace_period: 2s
     enable_events:
       - start_case_file_ball_save
+    disable_events:
+      - dr_manta_attack_expired
 
   outlane_add_a_ball_save:
     active_time: 3s
@@ -481,6 +489,8 @@ ball_saves:
     auto_launch: false
     enable_events:
       - start_outlane_add_a_ball
+    disable_events:
+      - dr_manta_attack_expired
     early_ball_save_events:
       - s_outlane_l_active
       - s_outlane_r_active

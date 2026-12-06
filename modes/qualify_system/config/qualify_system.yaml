@@ -1,7 +1,7 @@
 #config_version=6
 
 mode:
-  code: qualify_system.QualifySystem
+  code: asm67_villain_qualify_mode.QualifySystem
   start_events:
     - normal_game_ball_started
   stop_events: ball_ending
@@ -43,21 +43,35 @@ show_player:
       action: stop
       key: villain_qualification_star
 
+  # Every saucer pulse (regardless of qualification level) plays under its
+  # own stable show key. Stop THOSE keys, not the six template show names.
   clear_villain_saucer_lights:
-    saucer_cluster_state_0:
-      action: stop
-    saucer_cluster_state_1:
-      action: stop
-    saucer_cluster_state_2:
-      action: stop
-    saucer_cluster_state_3:
-      action: stop
-    saucer_cluster_state_4:
-      action: stop
-    saucer_cluster_state_5:
-      action: stop
-    final_wizard_saucer_ready_show:
-      action: stop
+    saucer_1: stop
+    saucer_2: stop
+    saucer_3: stop
+    final_wizard_saucers: stop
+
+  # Stop at the start flow too, including selection and mode introduction,
+  # rather than relying only on an individual villain's callbacks.
+  start_mode_villain_select:
+    saucer_1: stop
+    saucer_2: stop
+    saucer_3: stop
+
+  villain_bookend_intro_request:
+    saucer_1: stop
+    saucer_2: stop
+    saucer_3: stop
+
+  villain_started_set:
+    saucer_1: stop
+    saucer_2: stop
+    saucer_3: stop
+
+  villain_mode_started:
+    saucer_1: stop
+    saucer_2: stop
+    saucer_3: stop
 
   final_wizard_saucers_ready:
     final_wizard_saucer_ready_show:
@@ -65,9 +79,7 @@ show_player:
       key: final_wizard_saucers
 
   final_wizard_saucers_clear:
-    final_wizard_saucer_ready_show:
-      action: stop
-      key: final_wizard_saucers
+    final_wizard_saucers: stop
 
       
   saucer_1_restore_state_0:

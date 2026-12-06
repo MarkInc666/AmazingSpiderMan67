@@ -1,0 +1,373 @@
+#config_version=6
+
+mode:
+  code: qualify_system.QualifySystem
+  start_events:
+    - normal_game_ball_started
+  stop_events: ball_ending
+  priority: 115
+
+event_player:
+  villain_qualify_drop_bank_reset_request:
+    - drop_target_bank_dt_bank_left_reset
+
+  s_left_drops_1_active:
+    - villain_qualify_drop_1_hit
+
+  s_left_drops_2_active:
+    - villain_qualify_drop_2_hit
+
+  s_left_drops_3_active:
+    - villain_qualify_drop_3_hit
+
+  # Rooftop targets also build villain readiness at the associated saucer.
+  s_upper_target_left_active:
+    - villain_qualify_rooftop_target_1_hit
+
+  s_upper_target_center_active:
+    - villain_qualify_rooftop_target_2_hit
+
+  s_upper_target_right_active:
+    - villain_qualify_rooftop_target_3_hit
+
+  s_star_rollover_active:
+    - saucer_star_upgrade_hit
+
+show_player:
+  villain_qualify_star_on:
+    villain_qualification_star:
+      key: villain_qualification_star
+      priority: 10
+  villain_qualify_star_off:
+    villain_qualification_star:
+      action: stop
+      key: villain_qualification_star
+
+  clear_villain_saucer_lights:
+    saucer_cluster_state_0:
+      action: stop
+    saucer_cluster_state_1:
+      action: stop
+    saucer_cluster_state_2:
+      action: stop
+    saucer_cluster_state_3:
+      action: stop
+    saucer_cluster_state_4:
+      action: stop
+    saucer_cluster_state_5:
+      action: stop
+    final_wizard_saucer_ready_show:
+      action: stop
+
+  final_wizard_saucers_ready:
+    final_wizard_saucer_ready_show:
+      action: play
+      key: final_wizard_saucers
+
+  final_wizard_saucers_clear:
+    final_wizard_saucer_ready_show:
+      action: stop
+      key: final_wizard_saucers
+
+      
+  saucer_1_restore_state_0:
+    saucer_cluster_state_0:
+      key: saucer_1
+      show_tokens:
+        hole_left: l_1_hole_l
+        hole_right: l_1_hole_r
+
+  saucer_1_restore_state_1:
+    saucer_cluster_state_1:
+      key: saucer_1
+      show_tokens:
+        hole_left: l_1_hole_l
+        hole_right: l_1_hole_r
+
+  saucer_1_restore_state_2:
+    saucer_cluster_state_2:
+      key: saucer_1
+      show_tokens:
+        hole_left: l_1_hole_l
+        hole_right: l_1_hole_r
+
+  saucer_1_restore_state_3:
+    saucer_cluster_state_3:
+      key: saucer_1
+      show_tokens:
+        hole_left: l_1_hole_l
+        hole_right: l_1_hole_r
+
+  saucer_1_restore_state_4:
+    saucer_cluster_state_4:
+      key: saucer_1
+      show_tokens:
+        hole_left: l_1_hole_l
+        hole_right: l_1_hole_r
+
+  saucer_1_restore_state_5:
+    saucer_cluster_state_5:
+      key: saucer_1
+      show_tokens:
+        hole_left: l_1_hole_l
+        hole_right: l_1_hole_r
+
+  saucer_2_restore_state_0:
+    saucer_cluster_state_0:
+      key: saucer_2
+      show_tokens:
+        hole_left: l_2_hole_l
+        hole_right: l_2_hole_r
+
+  saucer_2_restore_state_1:
+    saucer_cluster_state_1:
+      key: saucer_2
+      show_tokens:
+        hole_left: l_2_hole_l
+        hole_right: l_2_hole_r
+
+  saucer_2_restore_state_2:
+    saucer_cluster_state_2:
+      key: saucer_2
+      show_tokens:
+        hole_left: l_2_hole_l
+        hole_right: l_2_hole_r
+
+  saucer_2_restore_state_3:
+    saucer_cluster_state_3:
+      key: saucer_2
+      show_tokens:
+        hole_left: l_2_hole_l
+        hole_right: l_2_hole_r
+
+  saucer_2_restore_state_4:
+    saucer_cluster_state_4:
+      key: saucer_2
+      show_tokens:
+        hole_left: l_2_hole_l
+        hole_right: l_2_hole_r
+
+  saucer_2_restore_state_5:
+    saucer_cluster_state_5:
+      key: saucer_2
+      show_tokens:
+        hole_left: l_2_hole_l
+        hole_right: l_2_hole_r
+
+  saucer_3_restore_state_0:
+    saucer_cluster_state_0:
+      key: saucer_3
+      show_tokens:
+        hole_left: l_3_hole_l
+        hole_right: l_3_hole_r
+
+  saucer_3_restore_state_1:
+    saucer_cluster_state_1:
+      key: saucer_3
+      show_tokens:
+        hole_left: l_3_hole_l
+        hole_right: l_3_hole_r
+
+  saucer_3_restore_state_2:
+    saucer_cluster_state_2:
+      key: saucer_3
+      show_tokens:
+        hole_left: l_3_hole_l
+        hole_right: l_3_hole_r
+
+  saucer_3_restore_state_3:
+    saucer_cluster_state_3:
+      key: saucer_3
+      show_tokens:
+        hole_left: l_3_hole_l
+        hole_right: l_3_hole_r
+
+  saucer_3_restore_state_4:
+    saucer_cluster_state_4:
+      key: saucer_3
+      show_tokens:
+        hole_left: l_3_hole_l
+        hole_right: l_3_hole_r
+
+  saucer_3_restore_state_5:
+    saucer_cluster_state_5:
+      key: saucer_3
+      show_tokens:
+        hole_left: l_3_hole_l
+        hole_right: l_3_hole_r
+
+shows:
+  # Qualification guidance shares the existing star on/off lifecycle.
+  # White preserves the star lenses; bank GI and rooftop targets pulse blue.
+  villain_qualification_star:
+    - duration: 600ms
+      lights:
+        l_star:
+          color: "white"
+          fade: 600ms
+        l_star2:
+          color: "white"
+          fade: 600ms
+        l_gi_3bank:
+          color: "4080FF"
+          fade: 600ms
+        l_upper_left:
+          color: "4080FF"
+          fade: 600ms
+        l_upper_middle:
+          color: "4080FF"
+          fade: 600ms
+        l_upper_right:
+          color: "4080FF"
+          fade: 600ms
+        l_gi_5bank_lower:
+          color: "4080FF"
+          fade: 600ms
+        l_gi_5bank_upper:
+          color: "4080FF"
+          fade: 600ms
+    - duration: 600ms
+      lights:
+        l_star:
+          color: "404040"
+          fade: 600ms
+        l_star2:
+          color: "404040"
+          fade: 600ms
+        l_gi_3bank:
+          color: "204080"
+          fade: 600ms
+        l_upper_left:
+          color: "204080"
+          fade: 600ms
+        l_upper_middle:
+          color: "204080"
+          fade: 600ms
+        l_upper_right:
+          color: "204080"
+          fade: 600ms
+        l_gi_5bank_lower:
+          color: "204080"
+          fade: 600ms
+        l_gi_5bank_upper:
+          color: "204080"
+          fade: 600ms
+
+  # Final Showdown start: all three lower saucers flash together. The numbered
+  # inserts have green lenses and the hole lamps have red lenses, so white is
+  # used here for maximum physical visibility through the existing lenses.
+  final_wizard_saucer_ready_show:
+    - duration: 200ms
+      lights:
+        l_1: white
+        l_1_hole_l: white
+        l_1_hole_r: white
+        l_2: white
+        l_2_hole_l: white
+        l_2_hole_r: white
+        l_3: white
+        l_3_hole_l: white
+        l_3_hole_r: white
+    - duration: 200ms
+      lights:
+        l_1: off
+        l_1_hole_l: off
+        l_1_hole_r: off
+        l_2: off
+        l_2_hole_l: off
+        l_2_hole_r: off
+        l_3: off
+        l_3_hole_l: off
+        l_3_hole_r: off
+
+  saucer_cluster_state_0:
+    - duration: -1
+      lights:
+        (hole_left): off
+        (hole_right): off
+
+  # Villain qualification uses only the two lamps around each saucer hole.
+  # State 1 is a slow white pulse; each additional available villain speeds
+  # the pulse up. The numbered 1/2/3 inserts are intentionally not used.
+  saucer_cluster_state_1:
+    - duration: 900ms
+      lights:
+        (hole_left):
+          color: white
+          fade: 900ms
+        (hole_right):
+          color: white
+          fade: 900ms
+    - duration: 900ms
+      lights:
+        (hole_left):
+          color: off
+          fade: 900ms
+        (hole_right):
+          color: off
+          fade: 900ms
+
+  saucer_cluster_state_2:
+    - duration: 650ms
+      lights:
+        (hole_left):
+          color: white
+          fade: 650ms
+        (hole_right):
+          color: white
+          fade: 650ms
+    - duration: 650ms
+      lights:
+        (hole_left):
+          color: off
+          fade: 650ms
+        (hole_right):
+          color: off
+          fade: 650ms
+
+  saucer_cluster_state_3:
+    - duration: 450ms
+      lights:
+        (hole_left):
+          color: white
+          fade: 450ms
+        (hole_right):
+          color: white
+          fade: 450ms
+    - duration: 450ms
+      lights:
+        (hole_left):
+          color: off
+          fade: 450ms
+        (hole_right):
+          color: off
+          fade: 450ms
+
+  saucer_cluster_state_4:
+    - duration: 300ms
+      lights:
+        (hole_left):
+          color: white
+          fade: 300ms
+        (hole_right):
+          color: white
+          fade: 300ms
+    - duration: 300ms
+      lights:
+        (hole_left):
+          color: off
+          fade: 300ms
+        (hole_right):
+          color: off
+          fade: 300ms
+
+  saucer_cluster_state_5:
+    - duration: 180ms
+      lights:
+        (hole_left): white
+        (hole_right): white
+    - duration: 180ms
+      lights:
+        (hole_left): off
+        (hole_right): off
+

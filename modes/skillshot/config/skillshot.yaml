@@ -33,6 +33,10 @@ event_player:
 
   finish_skillshot:
     - finish_skillshot2|100ms
+    # Reapply earned saucer qualification after the skill-shot lighting owns
+    # and then releases the same lamps. The qualification mode checks whether
+    # villain selection/gameplay is active before relighting anything.
+    - qualify_system_restore_state
 
 variable_player:
   finish_skillshot:

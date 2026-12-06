@@ -14,6 +14,10 @@ class ExtraBall(Mode):
         self._active_ball_saves = set()
         self._hurry_ball_saves = set()
         self._shoot_again_state = "off"
+        self._extra_ball_awarded_this_ball = False
+        # These events represent actual Extra Ball awards, not merely lighting one.
+        self.add_mode_event_handler("mystery_extra_ball_award", self._extra_ball_awarded)
+        self.add_mode_event_handler("mystery_extra_ball_direct_award", self._extra_ball_awarded)
         self._register_standard_ball_save_handlers()
         self._register_multiball_ball_save_handlers()
         self.add_mode_event_handler(
@@ -74,11 +78,19 @@ class ExtraBall(Mode):
             self._hurry_ball_saves.discard(name)
         self._refresh_shoot_again_state()
 
+    def _extra_ball_awarded(self, **kwargs):
+        # The Extra Ball indication is solid only in the absence of an active
+        # save. Saves override it until all protection windows have ended.
+        self._extra_ball_awarded_this_ball = True
+        self._refresh_shoot_again_state()
+
     def _refresh_shoot_again_state(self):
         if self._hurry_ball_saves:
             state = "fast"
         elif self._active_ball_saves:
             state = "flash"
+        elif self._extra_ball_awarded_this_ball:
+            state = "solid"
         else:
             state = "off"
 
@@ -89,6 +101,8 @@ class ExtraBall(Mode):
             self.machine.events.post("shared_shoot_again_fast")
         elif state == "flash":
             self.machine.events.post("shared_shoot_again_flash")
+        elif state == "solid":
+            self.machine.events.post("shared_shoot_again_solid")
         else:
             self.machine.events.post("shared_shoot_again_off")
 
