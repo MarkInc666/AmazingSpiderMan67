@@ -19,6 +19,15 @@ class ExtraBall(Mode):
         self.add_mode_event_handler("mystery_extra_ball_award", self._extra_ball_awarded)
         self.add_mode_event_handler("mystery_extra_ball_direct_award", self._extra_ball_awarded)
         self._register_standard_ball_save_handlers()
+        # Route each physical outlane exit to ONE MPF ball saver. If multiple
+        # early_ball_save_events fire directly, each device independently queues
+        # its own replacement ball, which caused the double launch in Doc Ock.
+        self._outlane_early_save_claimed = False
+        self.add_mode_event_handler("s_outlane_l_active", self._outlane_early_save)
+        self.add_mode_event_handler("s_outlane_r_active", self._outlane_early_save)
+        # The banked outlane saver is enabled after the original switch event.
+        self.add_mode_event_handler("outlane_add_a_ball_early_save", self._outlane_early_save)
+        self.add_mode_event_handler("ball_drain", self._reset_outlane_early_save)
         self._register_multiball_ball_save_handlers()
         self.add_mode_event_handler(
             "mystery_extra_ball_award", self._maybe_claim_daily_bugle_vuk
@@ -35,10 +44,42 @@ class ExtraBall(Mode):
         super().mode_stop(**kwargs)
 
 
+    # Prioritize the mode-opening save over the general default save when both
+    # are running. This does not alter either timer or the outlane bank policy.
+    OUTLANE_EARLY_SAVE_PRIORITY = (
+        "villain_opening_ball_save",
+        "mystery_ball_save",
+        "case_file_ball_save",
+        "default_ball_save",
+        "outlane_add_a_ball_save",
+    )
+
+    def _outlane_early_save(self, **kwargs):
+        if self._outlane_early_save_claimed or not self.machine.game:
+            return
+        for name in self.OUTLANE_EARLY_SAVE_PRIORITY:
+            saver = self.machine.ball_saves.get(name)
+            if saver is None or not saver.enabled:
+                continue
+            # MPF tracks which early save is outstanding until the original
+            # physical ball drains. Do not let a second saver claim it.
+            if saver.early_saved:
+                continue
+            before = saver.early_saved
+            saver.early_ball_save()
+            if saver.early_saved > before:
+                self._outlane_early_save_claimed = True
+                return
+
+    def _reset_outlane_early_save(self, **kwargs):
+        # The actual ball has reached the trough; the next outlane event can
+        # now be treated as a new drain.
+        self._outlane_early_save_claimed = False
+
     def _register_standard_ball_save_handlers(self):
         """Track shared non-multiball ball-save devices."""
         for name in ("default_ball_save", "mystery_ball_save", "case_file_ball_save",
-                     "villain_opening_ball_save"):
+                     "villain_opening_ball_save", "outlane_add_a_ball_save"):
             self.add_mode_event_handler(
                 f"ball_save_{name}_enabled",
                 self._ball_save_started,

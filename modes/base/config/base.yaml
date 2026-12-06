@@ -122,6 +122,12 @@ event_player:
     - consume_outlane_add_a_ball
     - start_outlane_add_a_ball
 
+  # The real outlane switch preceded the delayed eligibility check. Replay a
+  # separate early-save event once the outlane saver is enabled, so even a
+  # slow-traveling drain is committed before the trough arrival.
+  start_outlane_add_a_ball:
+    - outlane_add_a_ball_early_save|2ms
+
   s_leaf_next_to_1_active:
     - secondary_switch_hit
   s_right_drops_top_rubber_active:
