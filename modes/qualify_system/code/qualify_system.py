@@ -21,7 +21,8 @@ class QualifySystem(Mode):
         self._add_handlers()
         # This mode starts once per normal ball. Grant a minimum of one
         # villain choice per saucer, without reducing earned carryover.
-        # Do not replenish on skill-shot misses or mid-ball villain resets.
+        # Villain cleanup also restores that minimum mid-ball so a saucer is
+        # always ready for at least one normal villain start.
         player = self.machine.game.player
         if not self._safe_int(player["final_wizard_completed"], 0):
             for saucer in self.SAUCERS:
@@ -48,7 +49,6 @@ class QualifySystem(Mode):
         self.add_mode_event_handler("drop_target_bank_dt_bank_left_down", self._bank_completed)
         self.add_mode_event_handler("saucer_star_upgrade_hit", self._star_hit)
         self.add_mode_event_handler("skillshot_awarded", self._skillshot_awarded)
-        self.add_mode_event_handler("mystery_award_villain_start_ready", self._mystery_award_villain_start_ready)
         self.add_mode_event_handler("villain_intel_bank_completed", self._villain_intel_bank_completed)
 
         self.add_mode_event_handler("ball_started", self._ball_started_restore)
@@ -93,47 +93,6 @@ class QualifySystem(Mode):
     def _restore_star_light(self, **kwargs):
         enabled = self.qualify_logic_active and not self._qualify_blocked()
         self.machine.events.post("villain_qualify_star_on" if enabled else "villain_qualify_star_off")
-
-    def _mystery_award_villain_start_ready(self, **kwargs):
-        """Daily Bugle READY VILLAIN: max all three saucers once per player."""
-        if not self.qualify_logic_active:
-            return
-
-        if self._qualify_blocked():
-            self.machine.events.post("mystery_villain_start_ready_rejected", reason="progression_blocked")
-            return
-
-        player = self.machine.game.player
-        if self._safe_int(player["mystery_villain_ready_awarded"], 0) == 1:
-            self.machine.events.post(
-                "mystery_villain_start_ready_rejected",
-                reason="already_awarded",
-            )
-            return
-
-        extra_blocked_flags = (
-            "villain_select_active",
-            "chapter_select_needed",
-            "chapter_select_active",
-        )
-        if any(self._safe_int(player[name], 0) == 1 for name in extra_blocked_flags):
-            self.machine.events.post("mystery_villain_start_ready_rejected", reason="selection_active")
-            return
-
-        for saucer in self.SAUCERS:
-            player[f"{saucer}_state"] = self.MAX_SAUCER_STATE
-            player[f"{saucer}_drop_hit_this_cycle"] = 0
-            self.machine.events.post(
-                "saucer_state_advanced",
-                saucer=saucer,
-                state=self.MAX_SAUCER_STATE,
-                source="daily_bugle_mystery",
-            )
-            self.machine.events.post(f"{saucer}_state_{self.MAX_SAUCER_STATE}")
-
-        player["mystery_villain_ready_awarded"] = 1
-        self.machine.events.post("mystery_villain_start_ready_qualified")
-        self._restore_state()
 
     def _villain_intel_bank_completed(self, **kwargs):
         """Advance the lowest-qualified saucer after Case Files are complete."""
@@ -326,11 +285,14 @@ class QualifySystem(Mode):
 
     def _reset_after_villain(self, reset_mystery_ready_award=False, **kwargs):
         for saucer in self.SAUCERS:
-            self.machine.game.player[f"{saucer}_state"] = 0
+            # A normal ball should always leave each saucer ready to start at
+            # least one villain. Extra qualification still comes from the lower
+            # drops, rooftop targets, star awards, and villain intel.
+            self.machine.game.player[f"{saucer}_state"] = 1
             self.machine.game.player[f"{saucer}_drop_hit_this_cycle"] = 0
 
-        # VILLAIN READY may be collected once during each qualification cycle.
-        # Re-enable it only after the qualified villain has actually finished.
+        # Legacy compatibility: if older player vars still exist, clear the
+        # consumed flag at the end of a villain cycle.
         if reset_mystery_ready_award:
             self.machine.game.player["mystery_villain_ready_awarded"] = 0
 
@@ -357,6 +319,19 @@ class QualifySystem(Mode):
         # their ordinary qualification state: any saucer starts Kingpin.
         if self._safe_int(self.machine.game.player["final_wizard_ready"], 0) == 1:
             self.machine.events.post("final_wizard_saucers_ready")
+            return
+
+        # Normal villain play, selection, and chapter selection should not show
+        # ordinary qualification lights even though the next minimum state is
+        # already being prepared underneath.
+        if any(self._safe_int(self.machine.game.player[name], 0) == 1 for name in (
+            "villain_mode_running",
+            "villain_select_active",
+            "chapter_select_needed",
+            "chapter_select_active",
+        )):
+            self.machine.events.post("clear_villain_saucer_lights")
+            self.machine.events.post("final_wizard_saucers_clear")
             return
 
         self.machine.events.post("final_wizard_saucers_clear")

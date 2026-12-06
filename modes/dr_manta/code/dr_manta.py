@@ -117,7 +117,11 @@ class DrManta(CaseFileMixin, Mode):
         self.add_mode_event_handler("s_upper_target_center_active", partial(self._upper_target_hit, target=2))
         self.add_mode_event_handler("s_upper_target_right_active", partial(self._upper_target_hit, target=3))
         self.add_mode_event_handler("balldevice_bd_trough_ball_enter", self._trough_ball_enter)
+        # Any overlapping save that relaunches Ball 2 must suppress the
+        # physical trough-entry check, not just Manta's own relay save.
         self.add_mode_event_handler("ball_save_dr_manta_second_ball_save_saving_ball", self._second_ball_saved)
+        self.add_mode_event_handler("ball_save_villain_opening_ball_save_saving_ball", self._second_ball_saved)
+        self.add_mode_event_handler("ball_save_default_ball_save_saving_ball", self._second_ball_saved)
         self.add_mode_event_handler("ball_ending", self._ball_ending)
 
         player = self.machine.game.player
@@ -295,8 +299,9 @@ class DrManta(CaseFileMixin, Mode):
             self._finish_relay()
 
     def _second_ball_saved(self, **kwargs):
-        # A trough entry covered by the relay ball save is not a lost second
-        # ball. Suppress the pending drain decision while MPF relaunches it.
+        # Any saved drain (relay, villain opening, or default ball save) is
+        # not a lost second ball. Suppress the pending trough decision while
+        # MPF relaunches the replacement.
         self.second_ball_save_relaunching = True
         self.delay.remove("dr_manta_second_ball_drain_check")
         self.delay.reset(

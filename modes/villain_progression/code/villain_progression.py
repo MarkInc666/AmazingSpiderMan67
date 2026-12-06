@@ -1055,6 +1055,8 @@ class VillainProgression(Mode):
         self.add_mode_event_handler("ball_save_test_mode_loop_ball_save_saving_ball", self._test_mode_last_ball_saved)
         self.add_mode_event_handler("s_plunger_active", self._test_mode_ball_returned)
         self.add_mode_event_handler("s_plunger_active", self._final_wizard_shooter_lane_prompt)
+        self.add_mode_event_handler("s_sling_l_active", self._cycle_default_villain, source="left_sling")
+        self.add_mode_event_handler("s_sling_r_active", self._cycle_default_villain, source="right_sling")
 
         # Completion / wizard flow.
         for event_name, finish_info in self.COMPLETION_EVENTS.items():
@@ -1772,7 +1774,7 @@ class VillainProgression(Mode):
             self.machine.events.post("clear_saucers_delayed")
             return
 
-        available = self._get_available_villains(limit=max_choices)
+        available = self._get_startable_villains(limit=max_choices)
         if not available:
             self.machine.events.post("villain_saucer_no_valid_villains", saucer=saucer, state=state, source=source)
             self.machine.events.post("villain_start_request_failed", saucer=saucer, reason="no_valid_villains")
@@ -1950,6 +1952,134 @@ class VillainProgression(Mode):
             return None
         return self.CHAPTERS[index]
 
+    def _sync_default_villain_vars(self):
+        player = self.machine.game.player
+        chapter = self._get_current_chapter()
+        if not chapter:
+            player["villain_default_chapter"] = 0
+            player["villain_default_index"] = 0
+            player["villain_default_key"] = ""
+            player["villain_default_name"] = ""
+            return ""
+
+        chapter_number = self._safe_int(player["villain_chapter"], 0)
+        if self._safe_int(player["villain_default_chapter"], 0) != chapter_number:
+            player["villain_default_chapter"] = chapter_number
+            player["villain_default_index"] = 0
+
+        ordered_chapter_villains = chapter["villains"]
+        available = [key for key in ordered_chapter_villains if self._villain_state(key) == self.NOT_PLAYED]
+        if not available:
+            player["villain_default_key"] = ""
+            player["villain_default_name"] = ""
+            return ""
+
+        start_index = self._safe_int(player["villain_default_index"], 0) % len(ordered_chapter_villains)
+        chosen_key = ""
+        for offset in range(len(ordered_chapter_villains)):
+            candidate_index = (start_index + offset) % len(ordered_chapter_villains)
+            candidate_key = ordered_chapter_villains[candidate_index]
+            if candidate_key in available:
+                player["villain_default_index"] = candidate_index
+                chosen_key = candidate_key
+                break
+
+        player["villain_default_key"] = chosen_key
+        player["villain_default_name"] = self.VILLAINS[chosen_key]["name"] if chosen_key else ""
+        return chosen_key
+
+    def _get_startable_villains(self, limit=None):
+        chapter = self._get_current_chapter()
+        if not chapter:
+            self._sync_default_villain_vars()
+            return []
+
+        default_key = self._sync_default_villain_vars()
+        if not default_key:
+            return []
+
+        ordered_chapter_villains = chapter["villains"]
+        start_index = self._safe_int(self.machine.game.player["villain_default_index"], 0) % len(ordered_chapter_villains)
+        available = {
+            key for key in ordered_chapter_villains
+            if self._villain_state(key) == self.NOT_PLAYED
+        }
+
+        ordered = []
+        limit_value = None if limit is None else self._safe_int(limit, len(ordered_chapter_villains))
+        for offset in range(len(ordered_chapter_villains)):
+            key = ordered_chapter_villains[(start_index + offset) % len(ordered_chapter_villains)]
+            if key not in available:
+                continue
+            ordered.append(key)
+            if limit_value is not None and len(ordered) >= limit_value:
+                break
+        return ordered
+
+    def _default_villain_cycle_blocked(self):
+        player = self.machine.game.player if self.machine.game else None
+        if not player:
+            return True
+        blocked_flags = (
+            "villain_mode_running",
+            "villain_mode_in_summary",
+            "villain_select_active",
+            "chapter_mini_wizard_ready",
+            "mini_wizard_daily_bugle_ready",
+            "mini_wizard_vuk_hold_active",
+            "final_wizard_ready",
+            "final_wizard_completed",
+            "chapter_select_needed",
+            "chapter_select_active",
+        )
+        return any(self._safe_int(player[name], 0) == 1 for name in blocked_flags)
+
+    def _cycle_default_villain(self, source="", **kwargs):
+        if self._default_villain_cycle_blocked():
+            return
+
+        current_order = self._get_startable_villains()
+        if len(current_order) <= 1:
+            return
+
+        player = self.machine.game.player
+        chapter = self._get_current_chapter()
+        if not chapter:
+            return
+
+        current_key = current_order[0]
+        ordered_chapter_villains = chapter["villains"]
+        current_index = ordered_chapter_villains.index(current_key)
+        next_key = ""
+        next_index = current_index
+
+        for offset in range(1, len(ordered_chapter_villains) + 1):
+            candidate_index = (current_index + offset) % len(ordered_chapter_villains)
+            candidate_key = ordered_chapter_villains[candidate_index]
+            if self._villain_state(candidate_key) == self.NOT_PLAYED:
+                next_key = candidate_key
+                next_index = candidate_index
+                break
+
+        if not next_key or next_key == current_key:
+            return
+
+        player["villain_default_index"] = next_index
+        self._sync_default_villain_vars()
+        self.machine.events.post(
+            "villain_default_changed",
+            villain_key=next_key,
+            villain_name=self.VILLAINS[next_key]["name"],
+            chapter_number=self._safe_int(player["villain_chapter"], 0),
+            source=source,
+        )
+        self.machine.events.post(
+            "show_mode_message",
+            message_mode_title="DEFAULT VILLAIN",
+            message_mode_subtitle=self.VILLAINS[next_key]["name"],
+        )
+        self._restore_state()
+
     def _get_available_villains(self, limit=None):
         chapter = self._get_current_chapter()
         if not chapter:
@@ -1965,7 +2095,7 @@ class VillainProgression(Mode):
         return available
 
     def _post_available_choices(self, max_choices=5, **kwargs):
-        available = self._get_available_villains(limit=max_choices)
+        available = self._get_startable_villains(limit=max_choices)
         self.machine.events.post(
             "villain_progression_choices_ready",
             max_choices=max_choices,
@@ -1974,7 +2104,7 @@ class VillainProgression(Mode):
         )
 
     def _start_default_villain(self, **kwargs):
-        available = self._get_available_villains(limit=1)
+        available = self._get_startable_villains(limit=1)
         if not available:
             self.machine.events.post("no_villains_available")
             self.machine.events.post("villain_start_request_failed", reason="no_villains_available")
@@ -1994,7 +2124,7 @@ class VillainProgression(Mode):
         if any(self._safe_int(player[f"case_file_{key}_collected"], 0) != 1 for key in
                ("more_jackpots", "more_time", "bigger_jackpots", "safety_net", "shot_assist")):
             return
-        available = self._get_available_villains()
+        available = self._get_startable_villains()
         if not available:
             return
         self._request_start(state=len(available), max_choices=len(available), source="roof_left_middle_b")
@@ -2014,7 +2144,7 @@ class VillainProgression(Mode):
             self.machine.events.post("mystery_start_next_villain_rejected", reason="start_flow_active")
             return
 
-        available = self._get_available_villains(limit=1)
+        available = self._get_startable_villains(limit=1)
         if not available:
             self.machine.events.post("mystery_start_next_villain_rejected", reason="no_villains_remaining")
             return
@@ -2859,6 +2989,8 @@ class VillainProgression(Mode):
     def _restore_state(self, **kwargs):
         self._check_chapter_widget_vars()
         available = self._get_available_villains()
+        startable = self._get_startable_villains()
+        default_key = self._sync_default_villain_vars()
         chapter = self._get_current_chapter()
         self.machine.events.post(
             "villain_progression_status",
@@ -2868,6 +3000,9 @@ class VillainProgression(Mode):
             villains_played_this_chapter=self.machine.game.player["villains_played_this_chapter"],
             available_count=len(available),
             villain_keys=",".join(available),
+            start_order_keys=",".join(startable),
+            default_villain_key=default_key,
+            default_villain_name=self.machine.game.player["villain_default_name"],
             mini_wizard_ready=self.machine.game.player["chapter_mini_wizard_ready"],
             mini_wizard_daily_bugle_ready=self.machine.game.player["mini_wizard_daily_bugle_ready"],
             final_wizard_ready=self.machine.game.player["final_wizard_ready"],

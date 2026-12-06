@@ -266,6 +266,18 @@ player_vars:
   final_wizard_remaining_ball_bonus:
     initial_value: 0
     value_type: int
+  villain_default_chapter:
+    initial_value: 0
+    value_type: int
+  villain_default_index:
+    initial_value: 0
+    value_type: int
+  villain_default_key:
+    initial_value: ""
+    value_type: str
+  villain_default_name:
+    initial_value: ""
+    value_type: str
   saucer_1_state:
     initial_value: 0
     value_type: int

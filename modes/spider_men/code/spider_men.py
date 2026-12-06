@@ -11,8 +11,8 @@ class SpiderMen(CaseFileMixin, Mode):
     MODE_KEY = "spider_men"
     DISPLAY_NAME = "The Spider-Men"
 
-    NORMAL_TIMER_SECONDS = 20
-    MORE_TIME_SECONDS = 30
+    NORMAL_TIMER_SECONDS = 30
+    MORE_TIME_SECONDS = 40
     SUPER_SECONDS = 20
 
     ALIGNMENT_VALUE = 250_000

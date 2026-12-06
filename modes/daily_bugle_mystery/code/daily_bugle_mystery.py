@@ -60,6 +60,8 @@ class DailyBugleMystery(Mode):
         "mystery_award_start_super_pops",
         "mystery_award_million_points",
         "mystery_award_start_next_villain",
+        "mystery_award_start_next_villain",
+        "mystery_award_start_next_villain",
         "mystery_award_random_case_file",
     ]
 
@@ -74,7 +76,7 @@ class DailyBugleMystery(Mode):
         "mystery_award_hold_bonus": "HOLD BONUS",
         "mystery_award_start_super_pops": "SUPER POPS",
         "mystery_award_million_points": "1,000,000",
-        "mystery_award_villain_start_ready": "VILLAIN READY",
+        "mystery_award_fallback_points": "100,000",
         "mystery_award_start_next_villain": "NEXT VILLAIN",
         "mystery_award_random_case_file": "CASE FILE",
         "mystery_award_light_extra_ball": "EXTRA BALL LIT",
@@ -634,6 +636,8 @@ class DailyBugleMystery(Mode):
 
     def _mystery_award_eligible(self, award_event):
         player = self.machine.game.player
+        if award_event == "mystery_award_ball_save":
+            return self._safe_int(player["outlane_add_a_ball_available"], 0) == 0
         if award_event == "mystery_award_start_next_villain":
             return self._can_start_next_villain_award()
         if award_event == "mystery_award_random_case_file":
@@ -650,7 +654,10 @@ class DailyBugleMystery(Mode):
                 or self._safe_int(player["hold_bonus"], 0) == 0
             )
         if award_event == "mystery_award_advance_bonus_multiplier":
-            return self._safe_int(player["bonus_multiplier"], 1) < self.MAX_BONUS_MULTIPLIER
+            return (
+                self._safe_int(player["bonus_multiplier"], 1) < self.MAX_BONUS_MULTIPLIER
+                and self._safe_int(player["bonus_count"], 0) >= 20
+            )
         if award_event in (
             "mystery_award_start_super_spinner", "mystery_award_start_super_pops",
             "mystery_award_million_points",
@@ -687,8 +694,8 @@ class DailyBugleMystery(Mode):
         player = self.machine.game.player
         size = len(self.PLACEHOLDER_AWARDS)
         cursor = max(0, self._safe_int(player["mystery_bag_cursor"], 0))
-        # Consume skipped entries for this player. Ball Save remains eligible
-        # even when Case Files or progression block the other awards.
+        # Consume skipped entries for this player, honoring all eligibility
+        # restrictions including banked outlane saves.
         for _ in range(size * 2):
             generation, index = divmod(cursor, size)
             award_event = self._shared_mystery_bag(generation)[index]
@@ -697,7 +704,9 @@ class DailyBugleMystery(Mode):
             if self._mystery_award_eligible(award_event):
                 self._post_mystery_award(award_event)
                 return
-        self._post_mystery_award("mystery_award_ball_save")
+        # No eligible bag award was found: grant points rather than bypass
+        # any eligibility restriction.
+        self._post_mystery_award("mystery_award_fallback_points")
 
     def _post_mystery_award(self, award_event):
         """Start the newspaper now, then apply its selected award at 3s."""

@@ -141,6 +141,9 @@ variable_player:
   mystery_award_million_points:
     score: 1000000
 
+  mystery_award_fallback_points:
+    score: 100000
+
   s_vuk_switch_active:
     score: 3000
 
@@ -432,17 +435,6 @@ sound_player:
 
   mystery_award_million_points:
     sm_a_million_points:
-      action: play
-      bus: voice
-      ducking:
-        bus: music
-        attenuation: 0.9
-        attack: 0.1
-        release: 0.3
-        release_point: 0.0
-
-  mystery_award_villain_start_ready:
-    sm_objective_spotted:
       action: play
       bus: voice
       ducking:
